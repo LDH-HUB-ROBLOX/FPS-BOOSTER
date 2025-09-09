@@ -1,0 +1,39 @@
+-- Roblox FPS Unlocker + FPS Booster Script
+-- Dùng executor (cần hỗ trợ setfpscap)
+
+-- Unlock FPS
+if setfpscap then
+    setfpscap(1024) -- chỉnh giới hạn FPS lên 1024
+    print("🚀 FPS cap set to 1024")
+else
+    warn("⚠️ Executor của bạn không hỗ trợ setfpscap()")
+end
+
+-- Xóa hiệu ứng Lighting
+for _, v in pairs(game.Lighting:GetChildren()) do
+    if v:IsA("BlurEffect") or v:IsA("SunRaysEffect") or v:IsA("ColorCorrectionEffect") or v:IsA("BloomEffect") then
+        v:Destroy()
+    end
+end
+
+-- Giảm chất lượng Render
+settings().Rendering.QualityLevel = Enum.QualityLevel.Level01
+workspace.GlobalShadows = false
+workspace.FallenPartsDestroyHeight = -500
+
+-- Tối ưu object trong game
+for _, v in pairs(workspace:GetDescendants()) do
+    if v:IsA("Part") or v:IsA("UnionOperation") or v:IsA("MeshPart") then
+        v.Material = Enum.Material.Plastic
+        v.Reflectance = 0
+    elseif v:IsA("Decal") or v:IsA("Texture") then
+        v:Destroy()
+    elseif v:IsA("ParticleEmitter") or v:IsA("Trail") then
+        v.Lifetime = NumberRange.new(0)
+        v.Rate = 0
+    elseif v:IsA("Fire") or v:IsA("Smoke") or v:IsA("Explosion") then
+        v.Enabled = false
+    end
+end
+
+print("✅ FPS Booster activated (Effects removed, FPS unlocked)")
